@@ -348,14 +348,16 @@ function show(){const s=S[si];$('.sv .bars').innerHTML=s.imgs.map((_,k)=>`<i><b 
  $('.sv .hd b').textContent=s.t;$('.sv .hd span').textContent=s.tg;$('.sv .cap').textContent=s.caps[ii];$('.sv .ft a').href=s.href;
  t0=performance.now();cancelAnimationFrame(tm);const run=now=>{const k=Math.min(1,(now-t0)/DUR);const b=$$('.sv .bars b')[ii];if(b)b.style.width=k*100+'%';if(k>=1)next();else tm=requestAnimationFrame(run);};tm=requestAnimationFrame(run);
  const n=s.imgs[ii+1]||(S[si+1]&&S[si+1].imgs[0]);if(n){const p=new Image();p.src=n;}}
-function next(){if(ii<S[si].imgs.length-1)ii++;else if(si<S.length-1){si++;ii=0;}else return close();show();}
+function next(){if(ii<S[si].imgs.length-1)ii++;else if(si<S.length-1){si++;ii=0;}else return svClose();show();}
 function prev(){if(ii>0)ii--;else if(si>0){si--;ii=0;}show();}
-function open(k){si=k;ii=0;sv.classList.add('open');sv.removeAttribute('inert');document.documentElement.style.overflow='hidden';show();$('.sv .xx').focus();}
-function close(){cancelAnimationFrame(tm);sv.classList.remove('open');sv.setAttribute('inert','');document.documentElement.style.overflow='';}
-$$('.st').forEach((b,k)=>b.addEventListener('click',()=>open(k)));
-$('.sv .tapR').addEventListener('click',next);$('.sv .tapL').addEventListener('click',prev);$('.sv .xx').addEventListener('click',close);
-addEventListener('keydown',ev=>{if(!sv.classList.contains('open')){if(ev.key==='Escape')setSheet(false);return;}if(ev.key==='Escape')close();if(ev.key==='ArrowRight')next();if(ev.key==='ArrowLeft')prev();});
-let sx=null;sv.addEventListener('touchstart',ev=>{sx=ev.touches[0].clientY;},{passive:true});sv.addEventListener('touchend',ev=>{if(sx!==null&&ev.changedTouches[0].clientY-sx>90)close();sx=null;});
+function svOpen(k){si=k;ii=0;sv.classList.add('open');sv.removeAttribute('inert');document.documentElement.style.overflow='hidden';show();$('.sv .xx').focus();}
+function svClose(){cancelAnimationFrame(tm);sv.classList.remove('open');sv.setAttribute('inert','');document.documentElement.style.overflow='';}
+$$('.st').forEach((b,k)=>b.addEventListener('click',()=>svOpen(k)));
+$('.sv .tapR').addEventListener('click',next);$('.sv .tapL').addEventListener('click',prev);$('.sv .xx').addEventListener('click',svClose);
+addEventListener('keydown',ev=>{if(!sv.classList.contains('open')){if(ev.key==='Escape')setSheet(false);return;}if(ev.key==='Escape')svClose();if(ev.key==='ArrowRight')next();if(ev.key==='ArrowLeft')prev();});
+let sx=null;sv.addEventListener('touchstart',ev=>{sx=ev.touches[0].clientY;},{passive:true});sv.addEventListener('touchend',ev=>{if(sx!==null&&ev.changedTouches[0].clientY-sx>90)svClose();sx=null;});
+/* WhatsApp via a real link click, also works in Instagram/Facebook in-app browsers */
+function goWA(u){const a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();}
 /* configurator */
 const CF=window.CFG;let cs=CF.sofa,cm=CF.mood;
 function cfSet(){$$('.cf .stage img').forEach(i=>i.classList.toggle('on',i.dataset.k===cs+'_'+cm));
@@ -375,14 +377,14 @@ const mb=$('.mapb');if(mb)mb.addEventListener('click',()=>{const f=document.crea
  setTimeout(show,15000);addEventListener('scroll',()=>{if(scrollY>innerHeight*3)show();},{passive:true});
  $('.pmx').addEventListener('click',hide);addEventListener('keydown',ev=>{if(ev.key==='Escape'&&shown)hide();});
  $('.pmf').addEventListener('submit',ev=>{ev.preventDefault();const em=ev.target.email.value.trim();const P=window.PROMO;
-  window.open('https://wa.me/34651059366?text='+encodeURIComponent(P.wa.replace('{email}',em).replace('{code}',P.code)),'_blank','noopener');
+  goWA('https://wa.me/34651059366?text='+encodeURIComponent(P.wa.replace('{email}',em).replace('{code}',P.code)));
   ev.target.hidden=true;$('.pmok').hidden=false;mark();});})();
 /* reveal */
 const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}}),{rootMargin:'0px 0px -10% 0px'});$$('.rv').forEach(el=>io.observe(el));
 new IntersectionObserver(([x])=>{document.body.classList.toggle('nobar',x.isIntersecting);tick();}).observe($('#contacto'));
 /* form */
 $('#cf').addEventListener('submit',ev=>{ev.preventDefault();const f=new FormData(ev.target),L=window.LAB;const lines=[L.head];for(const k of ['name','zone','rooms','budget']){const v=(f.get(k)||'').trim();if(v)lines.push(L[k]+': '+v);}
- window.open('https://wa.me/34651059366?text='+encodeURIComponent(lines.join('\n')),'_blank','noopener');});
+ goWA('https://wa.me/34651059366?text='+encodeURIComponent(lines.join('\n')));});
 </script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
 <script type="module">
