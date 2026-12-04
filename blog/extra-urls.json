@@ -101,5 +101,21 @@
    "nl": "/nl/januari-actie-marbella.html"
   },
   "lastmod": "2026-11-30"
+ },
+ {
+  "loc": "/nl/blog/appartement-inrichten-marbella.html",
+  "alts": {
+   "nl": "/nl/blog/appartement-inrichten-marbella.html",
+   "de": "/de/blog/wohnung-einrichten-marbella.html"
+  },
+  "lastmod": "2026-12-04"
+ },
+ {
+  "loc": "/de/blog/wohnung-einrichten-marbella.html",
+  "alts": {
+   "nl": "/nl/blog/appartement-inrichten-marbella.html",
+   "de": "/de/blog/wohnung-einrichten-marbella.html"
+  },
+  "lastmod": "2026-12-04"
  }
 ]
