@@ -1,5 +1,10 @@
 /* Felipe Paris Interiors – Google tag + Consent Mode v2 + aviso de cookies + conversiones */
 (function () {
+  // Nieve navideña hasta el 7 de enero
+  if (Date.now() < Date.parse('2027-01-07')) {
+    var sn = document.createElement('script'); sn.src = '/assets/snow.js'; sn.defer = true;
+    (document.body ? document.body : document.head).appendChild(sn);
+  }
   var AW = 'AW-18604770043';
   var CONV_WA = AW + '/wxpMCI2XxsIdEPuFuadF';
   var CONV_CALL = AW + '/0HkOCJCXxsIdEPuFuadF';
